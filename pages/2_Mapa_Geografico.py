@@ -1,21 +1,9 @@
-"""Página 2 — Mapa Geográfico.
-
-Reproduce la página *Mapa* del informe Power BI con un mapa coroplético
-sobre el GeoJSON oficial de provincias de España. Conserva el
-comportamiento *drill-down* del visual nativo mediante un selector
-explícito CCAA → Provincia.
-"""
+"""Mapa coroplético de provincias de España con drill-down CCAA → Provincia."""
 
 import plotly.express as px
 import streamlit as st
 
-from src.branding import (
-    SEQUENTIAL_BLUES,
-    UNISALLE_AZUL,
-    configure_page,
-    render_footer,
-    render_sidebar_brand,
-)
+from src.branding import SEQUENTIAL_BLUES, UNISALLE_AZUL, render_footer
 from src.data_loader import load_dataset
 from src.filters import apply_filters, render_filters
 from src.geo import load_provinces_geojson
@@ -30,9 +18,6 @@ METRIC_OPTIONS = {
 
 
 def main() -> None:
-    configure_page("Mapa Geográfico")
-    render_sidebar_brand()
-
     df = load_dataset()
     selection = render_filters(df)
     df_view = apply_filters(df, selection)
@@ -126,5 +111,4 @@ def _render_focus_breakdown(df_focus, metric_col, metric_label, ccaa: str) -> No
     st.dataframe(aggregated, width="stretch", hide_index=True)
 
 
-if __name__ == "__main__":
-    main()
+main()

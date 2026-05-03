@@ -1,31 +1,17 @@
-"""Página 1 — Resumen Ejecutivo.
-
-Reproduce la portada del informe Power BI con siete visualizaciones
-básicas: tres tarjetas de KPIs, tabla dinámica, gráfico de torta,
-columnas agrupadas con drill-down por año, tree map de ventas por
-vendedor y un bubble chart equivalente al *Aquarium*.
-"""
+"""Resumen ejecutivo: KPIs, distribución por línea, evolución del costo,
+treemap por vendedor, bubble chart de productos y tabla dinámica."""
 
 import plotly.express as px
 import streamlit as st
 
 from src import metrics
-from src.branding import (
-    DISCRETE_PALETTE,
-    UNISALLE_AZUL,
-    configure_page,
-    render_footer,
-    render_sidebar_brand,
-)
+from src.branding import DISCRETE_PALETTE, UNISALLE_AZUL, render_footer
 from src.data_loader import load_dataset
 from src.filters import apply_filters, render_filters
 from src.formatters import format_currency, format_percentage
 
 
 def main() -> None:
-    configure_page("Resumen Ejecutivo")
-    render_sidebar_brand()
-
     df = load_dataset()
     selection = render_filters(df)
     df_view = apply_filters(df, selection)
@@ -152,5 +138,4 @@ def _render_pivot_table(df_view) -> None:
     st.dataframe(pivot, width="stretch")
 
 
-if __name__ == "__main__":
-    main()
+main()

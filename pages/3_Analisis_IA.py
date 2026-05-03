@@ -1,30 +1,12 @@
-"""Página 3 — Análisis con Inteligencia Artificial.
-
-Reproduce los tres visuales avanzados que la rúbrica exige:
-
-* Box Plot estadístico (seaborn) — equivalente al visual nativo de
-  Power BI, que internamente invoca matplotlib/seaborn.
-* Decomposition Tree — implementado con un sunburst de Plotly cuya
-  jerarquía configura el usuario, recuperando la lectura "explora
-  qué dimensión explica la siguiente".
-* Key Influencers — un Random Forest ajustado en tiempo real cuyos
-  `feature_importances_` se exponen como gráfico de barras y se
-  acompañan de una narrativa textual de los tres factores principales.
-"""
+"""Análisis con IA: box plot, sunburst jerárquico configurable y ranking
+de variables más influyentes vía Random Forest."""
 
 import matplotlib.pyplot as plt
 import plotly.express as px
 import seaborn as sns
 import streamlit as st
 
-from src.branding import (
-    DISCRETE_PALETTE,
-    UNISALLE_AZUL,
-    UNISALLE_ROJO,
-    configure_page,
-    render_footer,
-    render_sidebar_brand,
-)
+from src.branding import DISCRETE_PALETTE, UNISALLE_AZUL, UNISALLE_ROJO, render_footer
 from src.data_loader import load_dataset
 from src.filters import apply_filters, render_filters
 from src.ml_models import compute_key_influencers, narrate_top_influencers
@@ -34,9 +16,6 @@ TARGET_OPTIONS = ["Sales", "Cost", "Quantity", "Margin"]
 
 
 def main() -> None:
-    configure_page("Análisis con IA")
-    render_sidebar_brand()
-
     df = load_dataset()
     selection = render_filters(df)
     df_view = apply_filters(df, selection)
@@ -46,9 +25,8 @@ def main() -> None:
         unsafe_allow_html=True,
     )
     st.caption(
-        "Tres visuales avanzados que reemplazan a los componentes IA nativos "
-        "de Power BI con técnicas estadísticas y de aprendizaje automático "
-        "auditables."
+        "Distribución estadística por línea, descomposición jerárquica de "
+        "métricas y ranking de variables más influyentes."
     )
 
     if df_view.empty:
@@ -89,10 +67,10 @@ def _render_boxplot(df_view) -> None:
 
 
 def _render_decomposition_tree(df_view) -> None:
-    st.subheader("Decomposition Tree · Sunburst configurable")
+    st.subheader("Descomposición jerárquica · Sunburst")
     st.markdown(
-        "Selecciona el orden de descomposición. La jerarquía se aplica de "
-        "izquierda a derecha desde el centro del sunburst hacia los anillos exteriores."
+        "Selecciona el orden de descomposición. Los niveles se aplican desde "
+        "el centro del sunburst hacia los anillos exteriores."
     )
 
     hierarchy = st.multiselect(
@@ -125,7 +103,7 @@ def _render_decomposition_tree(df_view) -> None:
 
 
 def _render_key_influencers(df_view) -> None:
-    st.subheader("Key Influencers · Random Forest auditable")
+    st.subheader("Variables más influyentes · Random Forest")
 
     target = st.selectbox(
         "Variable objetivo", TARGET_OPTIONS, index=0, key="ki_target"
@@ -162,12 +140,12 @@ def _render_key_influencers(df_view) -> None:
     with col_text:
         st.markdown(
             f"<div style='border-left:4px solid {UNISALLE_ROJO}; padding-left:1rem;'>"
-            f"<strong>Lectura del modelo</strong></div>",
+            f"<strong>Resultado</strong></div>",
             unsafe_allow_html=True,
         )
         st.markdown(narrate_top_influencers(result, top_k=3))
 
-    with st.expander("Detalle técnico del modelo"):
+    with st.expander("Configuración del modelo"):
         st.markdown(
             f"- **Algoritmo**: `RandomForestRegressor` de scikit-learn.\n"
             f"- **Variables predictoras** (one-hot encoded): "
@@ -180,5 +158,4 @@ def _render_key_influencers(df_view) -> None:
         )
 
 
-if __name__ == "__main__":
-    main()
+main()

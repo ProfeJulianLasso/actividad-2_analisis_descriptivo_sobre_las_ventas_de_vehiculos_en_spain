@@ -1,13 +1,13 @@
 # Análisis descriptivo de ventas de vehículos en España
 
-Solución de la **Actividad 2** de Aplicaciones I (Maestría en Inteligencia Artificial,
-Universidad de La Salle). Implementada en **Python + Streamlit** como equivalente
-funcional a Power BI Desktop.
+Dashboard interactivo construido en Python sobre las ventas de vehículos
+en España (2003-2005) y el catálogo oficial de Comunidades Autónomas y
+Provincias.
 
 ## Stack
 
 - Python 3.12 (gestionado con [`uv`](https://docs.astral.sh/uv/))
-- Streamlit · Pandas · Plotly · Seaborn · scikit-learn
+- Streamlit, Pandas, Plotly, Seaborn, scikit-learn
 
 ## Ejecutar localmente
 
@@ -18,18 +18,13 @@ uv run streamlit run app.py
 
 ## Estructura
 
-```
+```text
 .
-├── app.py                  Entrypoint Streamlit
-├── pages/                  Páginas del dashboard
-├── src/                    Lógica reutilizable (carga, métricas, ML)
-├── data/                   Datasets de origen (xlsx) y derivados (parquet)
-├── informe/                Capturas y PDF entregable
-├── assets/                 Logos institucionales UniSalle
-└── .streamlit/             Tema y configuración
+├── app.py            Entrypoint con la navegación lateral
+├── page_inicio.py    Página de inicio
+├── pages/            Páginas analíticas
+├── src/              Carga de datos, métricas, filtros, modelos
+├── data/             Datasets de origen (xlsx) y derivados (parquet)
+├── assets/           Logos
+└── .streamlit/       Tema y configuración
 ```
-
-## Despliegue
-
-Publicado en **Streamlit Community Cloud** desde este repositorio.
-URL pública: _por definir tras el deploy_.

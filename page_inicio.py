@@ -8,12 +8,10 @@ from src.branding import (
     UNISALLE_AZUL,
     UNISALLE_OCRE,
     render_footer,
-    render_sidebar_brand,
 )
 
 
 def main() -> None:
-    render_sidebar_brand()
     st.sidebar.info(
         "Selecciona una página en el menú lateral para explorar los análisis."
     )
@@ -67,8 +65,6 @@ def main() -> None:
             "Box plot estadístico, descomposición jerárquica con sunburst y "
             "ranking de variables más importantes con un Random Forest."
         )
-
-    st.markdown("---")
 
     render_footer()
 

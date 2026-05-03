@@ -1,7 +1,4 @@
-"""Filtros compartidos entre páginas. Encapsula los widgets del sidebar
-y devuelve un DataFrame ya filtrado para mantener la lógica de presentación
-desacoplada de la lógica de filtrado.
-"""
+"""Widgets de filtrado del sidebar y aplicación al DataFrame."""
 
 from dataclasses import dataclass
 from typing import cast

@@ -1,13 +1,8 @@
-"""Carga, limpieza y modelado del dataset de ventas de vehículos en España.
+"""Carga, limpieza y unión de los datasets de ventas y de provincias.
 
-Equivalente funcional a la capa Power Query + modelo de Power BI:
-- Carga ventas y CCAA desde los Excel originales.
-- Normaliza nombres de provincia para que el merge sea total.
-- Corrige la columna Cost cuando viene multiplicada por 1000 (error de
-  escala documentado: el ratio Cost/Sales es estrictamente bimodal en
-  0.7 o 700; cualquier valor > 10 es evidencia de la anomalía).
-- Une ambos datasets en una sola tabla analítica.
-- Genera la columna `Date` (año-mes-1) para análisis temporales.
+La columna Cost trae 2070 filas con la escala multiplicada por 1000 por
+error: el ratio Cost/Sales es bimodal en 0.7 (correcto) o 700 (incorrecto).
+La regla de corrección divide entre 1000 cuando el ratio supera 10.
 """
 
 from pathlib import Path

@@ -1,9 +1,4 @@
-"""Métricas analíticas equivalentes a las medidas DAX del enunciado.
-
-Cada función toma un DataFrame ya filtrado y devuelve un escalar o una
-tabla pequeña lista para mostrar en una tarjeta o gráfico. La separación
-mantiene la lógica de cálculo independiente de la capa de presentación.
-"""
+"""Cálculos agregados sobre el dataset (totales, máximos, mínimos, agrupaciones)."""
 
 from typing import cast
 
@@ -31,7 +26,6 @@ def min_cost(df: pd.DataFrame) -> float:
 
 
 def max_cost_pct_of_total(df: pd.DataFrame) -> float:
-    """Equivalente DAX: DIVIDE([Max Coste], SUM(Cost))."""
     total = total_cost(df)
     if total == 0:
         return 0.0
@@ -69,7 +63,6 @@ def quantity_by_region(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def pivot_line_year_month(df: pd.DataFrame) -> pd.DataFrame:
-    """Tabla dinámica: ProductLine en filas, (Year, Month) en columnas, Quantity como valor."""
     return df.pivot_table(
         index="ProductLine",
         columns=["Year", "Month"],

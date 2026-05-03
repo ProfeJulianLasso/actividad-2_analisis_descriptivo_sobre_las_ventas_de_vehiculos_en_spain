@@ -1,13 +1,4 @@
-"""Identidad visual UniSalle para el dashboard.
-
-Centraliza los colores institucionales y los aplica de forma uniforme a:
-- las páginas Streamlit (set_page_config + sidebar)
-- las paletas de Plotly (discreta y secuencial)
-- las firmas de pie de página
-
-Fuente: Manual Imagen Corporativa La Salle (RELAL, 2012) y
-`branding-unisalle/paleta.css`.
-"""
+"""Paleta institucional, configuración de página y elementos visuales comunes."""
 
 from pathlib import Path
 

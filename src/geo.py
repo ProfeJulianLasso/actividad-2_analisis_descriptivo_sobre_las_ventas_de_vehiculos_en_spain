@@ -1,9 +1,6 @@
-"""Carga del GeoJSON de provincias de España y normalización de nombres
-para que el merge con el dataset analítico sea total.
+"""Carga del GeoJSON de provincias de España.
 
-Fuente del GeoJSON: codeforgermany/click_that_hood (CC0).
-Origen geográfico: Instituto Geográfico Nacional (IGN) de España vía
-Carto / OpenStreetMap.
+Fuente: codeforgermany/click_that_hood (CC0).
 """
 
 import json
@@ -20,8 +17,7 @@ def _normalize_province_name(name: str) -> str:
 
 
 def load_provinces_geojson() -> dict[str, Any]:
-    """Carga el GeoJSON y normaliza el campo `properties.name` para que
-    coincida con la columna `Province` del dataset analítico ya limpio."""
+    """Carga el GeoJSON y normaliza `properties.name` para alinear con la columna Province."""
     with GEOJSON_PATH.open(encoding="utf-8") as fh:
         geo = json.load(fh)
     geo = deepcopy(geo)

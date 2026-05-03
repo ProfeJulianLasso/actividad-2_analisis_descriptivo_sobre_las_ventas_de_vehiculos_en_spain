@@ -1,11 +1,5 @@
-"""Modelos de aprendizaje automático para el dashboard.
-
-El visual *Key Influencers* de Power BI ejecuta internamente un modelo
-predictivo y resume las variables que mejor explican el target. Aquí
-hacemos esa lógica explícita y auditable: un Random Forest entrenado
-sobre las variables categóricas y temporales del dataset, exponiendo
-la importancia relativa de cada feature mediante `feature_importances_`.
-"""
+"""Random Forest sobre variables categóricas y temporales para identificar
+los predictores más importantes de cada métrica."""
 
 from dataclasses import dataclass
 
@@ -40,12 +34,7 @@ def compute_key_influencers(
     random_state: int = 42,
     n_estimators: int = 200,
 ) -> InfluencersResult:
-    """Entrena un Random Forest y devuelve las features más influyentes.
-
-    Las features se one-hot encodean para que las categorías se
-    visualicen individualmente, replicando la lectura del visual
-    nativo de Power BI ("este vendedor influye más que aquel otro").
-    """
+    """Entrena un Random Forest y devuelve las features con mayor importancia."""
     if df.empty or target not in df.columns:
         return InfluencersResult(
             target=target,
@@ -93,8 +82,7 @@ def compute_key_influencers(
 
 
 def narrate_top_influencers(result: InfluencersResult, top_k: int = 3) -> str:
-    """Genera una explicación textual de los top_k drivers, estilo
-    *Key Influencers* de Power BI: ranking + porcentaje de importancia."""
+    """Devuelve un texto con el ranking de los top_k factores y su porcentaje."""
     if result.importances.empty:
         return "No hay datos suficientes para identificar variables influyentes."
 

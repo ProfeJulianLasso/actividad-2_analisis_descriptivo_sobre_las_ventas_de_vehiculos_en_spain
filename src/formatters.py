@@ -1,4 +1,4 @@
-"""Funciones puras de formato para presentar números en la UI."""
+"""Formateo de números para la UI (moneda en EUR, enteros, porcentajes)."""
 
 from typing import Final
 

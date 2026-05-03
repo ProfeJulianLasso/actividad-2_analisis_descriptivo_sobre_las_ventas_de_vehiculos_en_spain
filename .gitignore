@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+data/ventas_clean.parquet
+informe/capturas/*.png
+.DS_Store
+.idea/
+.vscode/

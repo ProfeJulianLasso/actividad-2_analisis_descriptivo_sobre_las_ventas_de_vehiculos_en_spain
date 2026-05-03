@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 *.pyo
 data/ventas_clean.parquet
-informe/capturas/*.png
+informe/
 .DS_Store
 .idea/
 .vscode/
